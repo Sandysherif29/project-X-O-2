@@ -1,0 +1,150 @@
+#include <iostream>
+#include <limits>
+using namespace std;
+
+void displayGrid(char g[3][3]) {
+    cout << "-------------\n";
+
+    for (int i = 0; i < 3; i++) {
+        cout << "| ";
+
+        for (int j = 0; j < 3; j++) {
+            cout << g[i][j] << " | ";
+        }
+
+        cout << "\n-------------\n";
+    }
+}
+
+bool isValidMove(int x, int y, char g[3][3]) {
+    if (x < 0 || y < 0 || x > 2 || y > 2 || g[x][y] != ' ') {
+        return false;
+    }
+
+    return true;
+}
+
+bool isWinner(char g[3][3], char player) {
+
+    for (int i = 0; i < 3; i++) {
+        if ((g[i][0] == player && g[i][1] == player && g[i][2] == player) ||
+            (g[0][i] == player && g[1][i] == player && g[2][i] == player)) {
+            return true;
+        }
+    }
+
+    if ((g[0][0] == player && g[1][1] == player && g[2][2] == player) ||
+        (g[0][2] == player && g[1][1] == player && g[2][0] == player)) {
+        return true;
+    }
+
+    return false;
+}
+
+bool isDraw(char g[3][3]) {
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+
+            if (g[i][j] == ' ') {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+void xo_game() {
+
+    char grid[3][3] = {
+        {' ', ' ', ' '},
+        {' ', ' ', ' '},
+        {' ', ' ', ' '}
+    };
+
+    char player = 'x';
+
+    int x, y;
+
+    while (true) {
+
+        displayGrid(grid);
+
+        cout << "Player " << player
+             << ", enter row and column (0 to 2): ";
+
+        // Make sure the user enters numbers
+        if (!(cin >> x >> y)) {
+
+            cout << "Invalid input! Please enter numbers only.\n";
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            continue;
+        }
+
+        // Check if the move is valid
+        if (!isValidMove(x, y, grid)) {
+
+            cout << "Try Again!!!! Invalid move.\n";
+
+            continue;
+        }
+
+        grid[x][y] = player;
+
+        // Check winner
+        if (isWinner(grid, player)) {
+
+            displayGrid(grid);
+
+            cout << "Player " << player << " is the winner!\n";
+
+            break;
+        }
+
+        // Check draw
+        if (isDraw(grid)) {
+
+            displayGrid(grid);
+
+            cout << "It's a Draw!\n";
+
+            break;
+        }
+
+        // Change player
+        player = (player == 'x') ? 'o' : 'x';
+    }
+}
+
+int main() {
+
+    int choice;
+
+    do {
+
+        xo_game();
+
+        cout << "Do you want to continue?\n";
+        cout << "Enter any number to continue or -1 to exit: ";
+
+        // Make sure choice is a number
+        while (!(cin >> choice)) {
+
+            cout << "Invalid input! Please enter a number: ";
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+
+        if (choice == -1) {
+            break;
+        }
+
+    } while (true);
+
+    return 0;
+}
